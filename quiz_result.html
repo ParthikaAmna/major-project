@@ -1,0 +1,526 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results | CyberGuard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .result-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .result-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        
+        .result-card {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(15, 20, 35, 0.95);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .score-circle.good {
+            color: #4ECDC4;
+        }
+        
+        .score-circle.average {
+            color: #FFD166;
+        }
+        
+        .score-circle.poor {
+            color: #FF6B6B;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            background: #0f1423;
+            border-radius: 50%;
+        }
+        
+        .score-text {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+        
+        .score-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .detail-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+        
+        .detail-box i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--cyber-blue);
+        }
+        
+        .result-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .result-btn {
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .retake-btn {
+            background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-purple));
+            color: white;
+        }
+        
+        .retake-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+        
+        .home-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .home-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .share-btn {
+            background: linear-gradient(90deg, #4ECDC4, #00d4ff);
+            color: white;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(78, 205, 196, 0.4);
+        }
+        
+        /* Answer Review Styles */
+        .review-question {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid rgba(0, 212, 255, 0.5);
+        }
+        
+        .review-question.correct {
+            border-left-color: #4ECDC4;
+            background: rgba(78, 205, 196, 0.05);
+        }
+        
+        .review-question.incorrect {
+            border-left-color: #FF6B6B;
+            background: rgba(255, 107, 107, 0.05);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .review-header i {
+            font-size: 1.2rem;
+        }
+        
+        .review-question.correct .review-header {
+            color: #4ECDC4;
+        }
+        
+        .review-question.incorrect .review-header {
+            color: #FF6B6B;
+        }
+        
+        .review-question-text {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .review-option {
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #a0aec0;
+        }
+        
+        .review-option.user-answer {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+        }
+        
+        .review-option.correct-answer {
+            background: rgba(78, 205, 196, 0.15);
+            border: 1px solid #4ECDC4;
+            color: #4ECDC4;
+            font-weight: 600;
+        }
+        
+        .review-option.wrong-answer {
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid #FF6B6B;
+            color: #FF6B6B;
+        }
+        
+        .option-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+        
+        .performance-message {
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .performance-message.good {
+            border-left: 4px solid #4ECDC4;
+        }
+        
+        .performance-message.average {
+            border-left: 4px solid #FFD166;
+        }
+        
+        .performance-message.poor {
+            border-left: 4px solid #FF6B6B;
+        }
+    </style>
+</head>
+<body class="result-container">
+    <!-- Navigation -->
+    <div class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span class="cyber-text">CYBER</span><span class="guard-text">GUARD</span>
+                <div class="pulse-dot"></div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.php" class="nav-link">
+                    <i class="fas fa-home"></i> 
+                    <span>Home</span>
+                </a>
+                <a href="quiz.php" class="nav-link active">
+                    <i class="fas fa-question-circle"></i> 
+                    <span>Quiz</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Result Content -->
+    <div class="result-main">
+        <div class="result-card">
+            <!-- Result Header -->
+            <h1 style="color: var(--cyber-blue); margin-bottom: 10px;">
+                <i class="fas fa-trophy"></i> Quiz Completed!
+            </h1>
+            <p class="subtitle">Here's how you performed</p>
+            
+            <!-- Score Circle -->
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-text">
+                    <span id="score">0</span>/<span id="total">10</span>
+                    <div style="font-size: 24px; margin-top: 5px;"><span id="percentage">0%</span></div>
+                </div>
+            </div>
+            
+            <!-- Performance Message -->
+            <div class="performance-message" id="performanceMessage">
+                <h3 id="messageTitle">Loading your results...</h3>
+                <p id="messageText">Please wait while we calculate your score.</p>
+            </div>
+            
+            <!-- Score Details -->
+            <div class="score-details">
+                <div class="detail-box">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Correct</h4>
+                    <p id="correctCount">0</p>
+                </div>
+                <div class="detail-box">
+                    <i class="fas fa-times-circle"></i>
+                    <h4>Incorrect</h4>
+                    <p id="incorrectCount">0</p>
+                </div>
+                <div class="detail-box">
+                    <i class="fas fa-clock"></i>
+                    <h4>Time</h4>
+                    <p id="timeTaken">15:00</p>
+                </div>
+            </div>
+            
+            <!-- Result Buttons -->
+            <div class="result-buttons">
+                <a href="quiz.html" class="result-btn retake-btn">
+                    <i class="fas fa-redo"></i> Retake Quiz
+                </a>
+                <a href="index.php" class="result-btn home-btn">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+                <a href="#" class="result-btn share-btn" id="shareBtn">
+                    <i class="fas fa-share-alt"></i> Share Score
+                </a>
+            </div>
+            
+            
+            <!-- Quiz Tips -->
+            <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <h4><i class="fas fa-lightbulb"></i> Tips for Improvement</h4>
+                <div id="tipsContent" style="text-align: left; margin-top: 15px; color: #a0aec0;">
+                    <!-- Tips will be inserted by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Answer Review Section -->
+            <div id="answerReview" style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <h4><i class="fas fa-clipboard-list"></i> Review Answers</h4>
+                <div id="reviewContent" style="margin-top: 20px;">
+                    <!-- Review content will be inserted by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get results from localStorage
+        const score = parseInt(localStorage.getItem('quizScore') || '0');
+        const total = parseInt(localStorage.getItem('quizTotal') || '10');
+        const percentage = parseFloat(localStorage.getItem('quizPercentage') || '0');
+        
+        // Calculate incorrect answers
+        const correct = score;
+        const incorrect = total - score;
+        
+        // Get current time for display
+        const now = new Date();
+        const timeTaken = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+        
+        // Update UI
+        document.getElementById('score').textContent = score;
+        document.getElementById('total').textContent = total;
+        document.getElementById('percentage').textContent = percentage + '%';
+        document.getElementById('correctCount').textContent = correct;
+        document.getElementById('incorrectCount').textContent = incorrect;
+        document.getElementById('timeTaken').textContent = timeTaken;
+        
+        // Set score circle style
+        const scoreCircle = document.getElementById('scoreCircle');
+        const messageBox = document.getElementById('performanceMessage');
+        
+        // Dynamically set the conic-gradient based on actual percentage
+        let circleColor;
+        if (percentage >= 70) {
+            scoreCircle.className = 'score-circle good';
+            messageBox.className = 'performance-message good';
+            circleColor = '#4ECDC4';
+            document.getElementById('messageTitle').textContent = '🎉 Excellent Work!';
+            document.getElementById('messageText').textContent = 'You have excellent knowledge of cyber security! Keep it up!';
+            
+            document.getElementById('tipsContent').innerHTML = `
+                <ul>
+                    <li>Consider taking advanced security courses</li>
+                    <li>Help others learn about cyber security</li>
+                    <li>Stay updated with latest security trends</li>
+                </ul>
+            `;
+        } else if (percentage >= 50) {
+            scoreCircle.className = 'score-circle average';
+            messageBox.className = 'performance-message average';
+            circleColor = '#FFD166';
+            document.getElementById('messageTitle').textContent = '👍 Good Effort!';
+            document.getElementById('messageText').textContent = 'You have good basic knowledge. Keep learning!';
+            
+            document.getElementById('tipsContent').innerHTML = `
+                <ul>
+                    <li>Study about phishing and password security</li>
+                    <li>Learn about VPN and encryption</li>
+                    <li>Practice with more security quizzes</li>
+                </ul>
+            `;
+        } else {
+            scoreCircle.className = 'score-circle poor';
+            messageBox.className = 'performance-message poor';
+            circleColor = '#FF6B6B';
+            document.getElementById('messageTitle').textContent = '📚 Keep Learning!';
+            document.getElementById('messageText').textContent = 'Cyber security is important. Start with basics and practice regularly.';
+            
+            document.getElementById('tipsContent').innerHTML = `
+                <ul>
+                    <li>Start with basic password security</li>
+                    <li>Learn about common cyber threats</li>
+                    <li>Take beginner security courses online</li>
+                    <li>Never share personal information online</li>
+                </ul>
+            `;
+        }
+        
+        // Set the circular progress with actual percentage
+        scoreCircle.style.background = `conic-gradient(${circleColor} 0% ${percentage}%, #0f1423 ${percentage}% 100%)`;
+        
+        // Share button functionality
+        document.getElementById('shareBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const shareText = `🎯 I scored ${score}/${total} (${percentage}%) on CyberGuard Security Quiz!`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Cyber Security Quiz Score',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: Copy to clipboard
+                navigator.clipboard.writeText(shareText + ' Try it yourself!');
+                alert('Score copied to clipboard! Share it with your friends.')
+            }
+        });
+        
+        // Clear quiz progress from localStorage
+        localStorage.removeItem('quizProgress');
+        
+        // Display Answer Review
+        const reviewData = JSON.parse(localStorage.getItem('quizReview') || '[]');
+        if (reviewData.length > 0) {
+            const reviewContent = document.getElementById('reviewContent');
+            let reviewHTML = '';
+            
+            reviewData.forEach((item, index) => {
+                const questionNum = index + 1;
+                const isCorrect = item.isCorrect;
+                const statusClass = isCorrect ? 'correct' : 'incorrect';
+                const statusIcon = isCorrect ? 'fa-check-circle' : 'fa-times-circle';
+                const statusText = isCorrect ? 'Correct' : 'Incorrect';
+                
+                reviewHTML += `
+                    <div class="review-question ${statusClass}">
+                        <div class="review-header">
+                            <i class="fas ${statusIcon}"></i>
+                            <span>Question ${questionNum} - ${statusText}</span>
+                        </div>
+                        <div class="review-question-text">${item.question}</div>
+                        <div class="review-options">`;
+                
+                // Display all options
+                for (const [letter, text] of Object.entries(item.options)) {
+                    let optionClass = 'review-option';
+                    let badge = '';
+                    
+                    if (letter === item.correctAnswer) {
+                        optionClass += ' correct-answer';
+                        badge = '<span class="option-badge" style="background: #4ECDC4; color: white;">✓ Correct Answer</span>';
+                    }
+                    
+                    if (letter === item.userAnswer && letter !== item.correctAnswer) {
+                        optionClass += ' wrong-answer';
+                        badge = '<span class="option-badge" style="background: #FF6B6B; color: white;">✗ Your Answer</span>';
+                    } else if (letter === item.userAnswer && letter === item.correctAnswer) {
+                        badge = '<span class="option-badge" style="background: #4ECDC4; color: white;">✓ Your Answer</span>';
+                    }
+                    
+                    reviewHTML += `
+                        <div class="${optionClass}">
+                            <strong>${letter.toUpperCase()}.</strong> ${text}${badge}
+                        </div>`;
+                }
+                
+                reviewHTML += `
+                        </div>
+                    </div>`;
+            });
+            
+            reviewContent.innerHTML = reviewHTML;
+        }
+        
+        // If no score found, redirect to quiz
+        if (!localStorage.getItem('quizScore')) {
+            setTimeout(() => {
+                alert('No quiz results found. Redirecting to quiz...');
+                window.location.href = 'quiz.html';
+            }, 1000);
+        }
+
+        // Save results to database
+        function saveQuizResults() {
+            const formData = new FormData();
+            formData.append('score', score);
+            formData.append('total_questions', total);
+            formData.append('percentage', percentage);
+            
+            fetch('save_quiz.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                console.log('Results saved:', data);
+            })
+            .catch(error => {
+                console.error('Error saving results:', error);
+            });
+        }
+
+        // Call it when page loads
+        saveQuizResults();
+    </script>
+</body>
+</html>

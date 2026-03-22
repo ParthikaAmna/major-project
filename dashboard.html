@@ -1,0 +1,345 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation - UPDATED -->
+    <div class="cyber-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span class="cyber-text">CYBER</span><span class="shield-text">SHIELD</span>
+            </div>
+            
+            <div class="nav-links">
+                <!-- Home Button -->
+                <a href="index.php" class="nav-link">
+                    <i class="fas fa-home"></i> 
+                    <span>Home</span>
+                </a>
+                
+                <!-- Password Checker Tool -->
+                <a href="password.html" class="nav-link">
+                    <i class="fas fa-lock"></i> 
+                    <span>Password Checker</span>
+                </a>
+                
+                <!-- Logout Button -->
+                <button class="nav-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> 
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard">
+            <!-- Welcome Header -->
+            <div class="dashboard-header">
+                <div class="welcome-section">
+                    <h1><i class="fas fa-home"></i> WELCOME TO CYBERSHIELD</h1>
+                    <p class="subtitle">Welcome back, <span id="userGreeting">User</span>!</p>
+                    <div class="status-indicator">
+                        <span class="status-dot active"></span>
+                        <span>System Status: <strong>Secure</strong></span>
+                    </div>
+                </div>
+                
+                <div class="last-login">
+                    <p><i class="fas fa-clock"></i> Last login: <span id="lastLoginTime">Just now</span></p>
+                </div>
+            </div>
+
+            <!-- Quick Welcome Section -->
+            <div class="welcome-card">
+                <div class="welcome-content">
+                    <h2><i class="fas fa-shield-alt"></i> Your Security Hub</h2>
+                    <p>This is your cybersecurity control center. From here you can access all security tools and monitor your account protection.</p>
+                    
+                    <div class="welcome-actions">
+                        <a href="password.html" class="action-btn primary">
+                            <i class="fas fa-lock"></i> Check Password Strength
+                        </a>
+                        <button class="action-btn secondary" id="quickScanBtn">
+                            <i class="fas fa-shield-check"></i> Quick Security Scan
+                        </button>
+                    </div>
+                </div>
+                <div class="welcome-image">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <div class="stats-icon blue">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>Security Score</h3>
+                        <div class="stats-value">98%</div>
+                        <p class="stats-trend">Excellent</p>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <div class="stats-icon green">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>Password Strength</h3>
+                        <div class="stats-value">Strong</div>
+                        <p class="stats-trend">Keep it up!</p>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <div class="stats-icon orange">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>Active Sessions</h3>
+                        <div class="stats-value">1</div>
+                        <p class="stats-trend">This device only</p>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <div class="stats-icon purple">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="stats-content">
+                        <h3>Last Scan</h3>
+                        <div class="stats-value">Today</div>
+                        <p class="stats-trend">No threats found</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="dashboard-content">
+                <!-- Left Column -->
+                <div class="dashboard-left">
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-bolt"></i> QUICK ACTIONS</h2>
+                        </div>
+                        <div class="quick-actions">
+                            <a href="password.html" class="quick-action">
+                                <div class="action-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h4>Password Checker</h4>
+                                    <p>Test your password strength</p>
+                                </div>
+                                <div class="action-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </a>
+
+                            <a href="#" class="quick-action">
+                                <div class="action-icon">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h4>2FA Setup</h4>
+                                    <p>Enable two-factor authentication</p>
+                                </div>
+                                <div class="action-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </a>
+
+                            <a href="#" class="quick-action">
+                                <div class="action-icon">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h4>Alerts</h4>
+                                    <p>Configure notifications</p>
+                                </div>
+                                <div class="action-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </a>
+
+                            <a href="#" class="quick-action">
+                                <div class="action-icon">
+                                    <i class="fas fa-history"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h4>Login History</h4>
+                                    <p>Review recent activity</p>
+                                </div>
+                                <div class="action-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="dashboard-right">
+                    <!-- Security Tips -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-lightbulb"></i> SECURITY TIPS</h2>
+                        </div>
+                        <div class="tips-list">
+                            <div class="tip-item">
+                                <div class="tip-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Use Strong Passwords</h4>
+                                    <p>Combine letters, numbers, and symbols</p>
+                                </div>
+                            </div>
+
+                            <div class="tip-item">
+                                <div class="tip-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Enable 2FA</h4>
+                                    <p>Add an extra layer of security</p>
+                                </div>
+                            </div>
+
+                            <div class="tip-item">
+                                <div class="tip-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Regular Updates</h4>
+                                    <p>Keep your passwords fresh</p>
+                                </div>
+                            </div>
+
+                            <div class="tip-item">
+                                <div class="tip-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="tip-content">
+                                    <h4>Watch for Phishing</h4>
+                                    <p>Verify emails and links</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="dashboard-footer">
+                <div class="footer-content">
+                    <div class="footer-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>24/7 Protection</h4>
+                            <p>Continuous monitoring</p>
+                        </div>
+                    </div>
+                    <div class="footer-item">
+                        <i class="fas fa-lock"></i>
+                        <div>
+                            <h4>Encrypted</h4>
+                            <p>256-bit SSL security</p>
+                        </div>
+                    </div>
+                    <div class="footer-item">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>Fast</h4>
+                            <p>Real-time analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scanning Animation -->
+    <div class="scanning-animation">
+        <div class="scan-line"></div>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = localStorage.getItem('cyberUser');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Display user info
+            const userData = JSON.parse(user);
+            document.getElementById('userGreeting').textContent = userData.username || 'User';
+            
+            // Set last login time
+            const lastLogin = document.getElementById('lastLoginTime');
+            if (userData.timestamp) {
+                const loginTime = new Date(userData.timestamp);
+                lastLogin.textContent = loginTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            }
+            
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('cyberUser');
+                    window.location.href = 'login.html';
+                }
+            });
+            
+            // Quick scan button
+            document.getElementById('quickScanBtn').addEventListener('click', function() {
+                const btn = this;
+                const originalText = btn.innerHTML;
+                
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scanning...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Scan Complete!';
+                    btn.style.background = 'linear-gradient(90deg, #00ff88, #00d4ff)';
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        btn.style.background = '';
+                    }, 2000);
+                }, 2000);
+            });
+            
+            // Add active class to clicked nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Add hover effects to quick actions
+            document.querySelectorAll('.quick-action').forEach(action => {
+                action.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                action.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

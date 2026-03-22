@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0; url=quiz.php">
+    <title>Redirecting to Quiz...</title>
+    <script>
+        window.location.href = 'quiz.php';
+    </script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f3a 50%, #0f1419 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Exo 2', sans-serif;
+            color: #00d4ff;
+        }
+        .redirect-message {
+            text-align: center;
+        }
+        .redirect-message i {
+            font-size: 4rem;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .redirect-message h2 {
+            margin-top: 20px;
+            font-size: 1.5rem;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="redirect-message">
+        <i class="fas fa-spinner"></i>
+        <h2>Redirecting to Quiz...</h2>
+        <p>Loading questions from database...</p>
+    </div>
+</body>
+</html>
